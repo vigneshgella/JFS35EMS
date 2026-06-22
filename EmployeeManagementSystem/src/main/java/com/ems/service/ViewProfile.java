@@ -1,0 +1,35 @@
+package com.ems.service;
+
+import java.io.IOException;
+
+import javax.servlet.RequestDispatcher;
+import javax.servlet.ServletException;
+import javax.servlet.annotation.WebServlet;
+import javax.servlet.http.HttpServlet;
+import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpServletResponse;
+import javax.servlet.http.HttpSession;
+
+import com.ems.dao.EmployeeDAO;
+import com.ems.model.Employee;
+
+/**
+ * Servlet implementation class SearchEmployee
+ */
+@WebServlet("/viewprofile")
+public class ViewProfile extends HttpServlet {
+	protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+		
+		HttpSession session=request.getSession();
+		String email=(String)session.getAttribute("email");
+		
+		EmployeeDAO dao=new EmployeeDAO();
+		Employee employee=dao.searchEmployee(email);
+		
+		RequestDispatcher rd= request.getRequestDispatcher("viewprofile.jsp");
+		request.setAttribute("employee", employee);
+		rd.forward(request, response);
+
+	}
+
+}
